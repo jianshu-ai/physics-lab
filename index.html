@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f8fb"><title>物理实验室 · 初中与高中</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="observatory.css"></head>
+<body>
+<header>
+ <button id="mobile" aria-label="实验目录" class="square" data-icon="Menu"></button>
+ <a href="#pend" class="logo"><svg width="36" height="36" viewBox="0 0 40 40"><rect x="0" y="0" width="40" height="40" rx="12" fill="#315eec"/><g transform="translate(20 20)" stroke="white" fill="none" stroke-width="1.65"><ellipse rx="14.8" ry="6.1" transform="rotate(-42)"/><ellipse rx="14.8" ry="6.1" transform="rotate(42)"/><circle r="2.4" fill="#fff" stroke="none"/><circle cx="11" cy="-9" r="2.7" stroke="none" fill="#9cf6df"/></g></svg>物理实验室</a>
+ <nav><button id="desk" class="active" data-icon="Orbit">实验台</button><button id="atlas" data-icon="LayoutGrid">实验图鉴</button><button id="marks" data-icon="Bookmark">我的收藏</button></nav>
+ <div class="end"><button id="guide" title="使用说明" aria-label="使用说明" class="square" data-icon="CircleHelp"></button><button id="present" class="outline" data-icon="Presentation">演示模式</button></div>
+</header>
+<div id="shade"></div>
+<aside>
+ <div class="sideTop"><div class="sideTitle"><b>实验目录</b><span id="count"></span><button id="closeSide" class="square" data-icon="X"></button></div>
+ <label class="search"><span data-icon="Search"></span><input id="query" placeholder="搜索实验、概念或应用" type="search" autocomplete="off" aria-label="搜索实验、概念或应用"><kbd>/</kbd></label>
+ <div class="filter" id="grade"><button class="on">全部</button><button>初中</button><button>高中</button></div></div>
+ <div id="tree"></div>
+ <button id="directory" data-icon="ClipboardList">教学目录对照<span>147 项</span></button>
+</aside>
+<main>
+<div id="workspace">
+ <div class="heading">
+  <div><div class="eyebrow" id="bread"></div>
+   <div class="headtitle"><h1 id="title"></h1><button id="save" class="square" title="收藏实验" aria-label="收藏实验" data-icon="Bookmark"></button></div></div>
+  <div class="buttons"><button id="previous" title="上一项" aria-label="上一项" class="square outline" data-icon="ChevronLeft"></button><button id="next" aria-label="下一项" title="下一项" class="square outline" data-icon="ChevronRight"></button></div>
+ </div>
+ <div id="trio" hidden><button data-topic="pend">单摆</button><button data-topic="project">平抛</button><button data-topic="lens">凸透镜</button></div>
+ <div id="pathBar" hidden aria-label="实验学习顺序"></div>
+ <section id="basicGuide" aria-live="polite" hidden></section>
+ <div id="fieldDock" hidden><span id="fieldSuggestion"></span><button class="soft" id="rescueOpen" hidden>无人机救援 →</button><button class="soft" id="starsOpen" hidden>天文观测 →</button></div>
+ <section id="pendDock" hidden aria-label="单摆探索">
+   <div id="worlds" aria-label="重力环境"><button data-world="earth"><i></i>地球</button><button data-world="moon"><i></i>月球</button><button data-world="mars"><i></i>火星</button></div>
+   <span id="worldNote"></span>
+   <div id="expedition"><button id="waveOpen" data-icon="AudioLines">摆波剧场</button><button id="probeOpen" data-icon="Orbit">星球探测</button></div>
+ </section>
+ <div id="freeBench">
+ <section class="bench">
+  <div id="viewer" class="card">
+   <div class="display">
+    <div class="pane" id="first"><canvas id="scene" width="1440" height="810" aria-label="动态实验视图，可左右拖动回放"></canvas><div class="badge"><i></i><span id="live">演示中</span></div><button id="guides" class="glass" data-icon="Layers">辅助线</button><div id="hint"></div><span class="compTag">当前组</span></div>
+    <div class="pane" id="second" hidden><canvas id="sceneB" width="1200" height="675"></canvas><span class="compTag">对照组</span></div>
+   </div>
+   <section id="ear" hidden aria-label="实验音效">
+    <div class="earMain">
+     <button id="listen" aria-pressed="false"></button>
+     <div class="earText"><strong id="audReading"></strong><small id="audNote"></small></div>
+     <div class="earVol"><button id="mute" class="square" title="静音" aria-label="静音"></button><input id="volume" min="0" max="100" type="range" value="35" aria-label="实验音量"><output id="volumeText" for="volume">35%</output></div>
+    </div>
+    <div class="earModes">
+      <div id="audioChoices"></div>
+      <button id="audioRef" hidden></button>
+    </div>
+   </section>
+   <div class="playbar">
+    <button class="primary square" id="play" aria-label="播放或暂停"></button><button class="square" title="重新播放" id="restart" aria-label="重新播放" data-icon="RotateCcw"></button>
+    <div id="time"></div><input id="scrub" type="range" step="0.0001" min="0" max="1" value="0" aria-label="实验进度"><span id="total"></span>
+    <button id="speed" title="切换速度">1×</button><button id="loop" class="square selected" aria-label="循环播放" title="循环播放" data-icon="Repeat2"></button>
+    <button class="square" id="full" data-icon="Maximize" title="全屏查看" aria-label="全屏查看"></button>
+   </div>
+   <details id="pendEnergy" hidden><summary>动能和势能为什么会互相转化？</summary>
+    <p>最低点的重力势能取零。下摆时重力做正功，势能转成动能，最低点速度最大。上摆时重力做负功，动能转回势能，到端点速度为零。忽略阻力，两者之和不变。</p>
+    <p>能量条显示各自占比。播放 1× 时，1 秒对应模型中的 1 秒；时间轴覆盖四次往返。月球和火星背景为 AI 生成示意。</p>
+   </details>
+   <div class="compareData" id="compareData" hidden></div>
+  </div>
+  <div id="panel" class="card">
+   <div class="panelHead"><h2 data-icon="SlidersHorizontal">实验参数</h2><button id="reset">重置</button></div>
+   <div id="missionPanel" hidden></div><div id="params"></div>
+   <div id="readout"><div class="readouts"><div><small id="yname"></small><strong id="y"></strong></div><div><small id="zname"></small><strong id="z"></strong></div></div>
+   <canvas width="600" height="146" id="plot" aria-label="实时曲线，拖动改变进度"></canvas></div>
+   <div class="actions"><button id="compare" class="outline" data-icon="ArrowLeftRight">同屏对比</button><button id="record" class="soft" data-icon="Plus">记录数据</button></div>
+  </div>
+ </section>
+ <div id="question" class="question"></div>
+ <section class="card learn" id="learn">
+   <div class="tabs"><button data-icon="BookOpenText" class="active">过程讲解</button><button data-icon="Lightbulb">原理解析</button><button data-icon="Telescope">现实应用</button><button data-icon="NotebookText">数据记录</button><button id="practiceJump">典型题</button><button id="speak" aria-label="语音讲解" title="语音讲解" class="square" data-icon="Volume2"></button></div>
+   <div id="lesson"></div>
+ </section>
+ <div class="under"><span id="limits"></span><button id="toAtlas">浏览实验图鉴 →</button></div>
+</div>
+<section class="card" id="topicPractice" hidden></section><section class="card" id="topicUse" hidden></section>
+<div id="courseSlot" hidden></div></div>
+<section id="library" hidden></section>
+</main>
+<div id="toast" role="status"></div><dialog id="modal"><div class="modhead"><h2 id="mtitle"></h2><button class="square" id="close" aria-label="关闭" data-icon="X"></button></div><div id="body"></div></dialog>
+<button id="exit" class="outline" data-icon="Minimize">退出演示</button>
+<dialog id="cinema" aria-labelledby="cinemaTitle"></dialog>
+<dialog id="observatory" aria-labelledby="obsTitle">
+ <div class="obsFrame">
+  <div class="obsTop"><button id="obsExit" data-icon="ChevronLeft">返回实验</button><h2 id="obsTitle"></h2><button id="obsAudio" aria-pressed="false">音效</button></div>
+  <div class="obsGrid">
+   <div id="obsLeft">
+    <div class="obsStage">
+     <canvas id="obsCanvas" width="1920" height="1080" aria-label="动态单摆装置"></canvas>
+     <div id="obsState"></div><div id="obsClock"></div>
+    </div>
+    <div id="obsTools"></div>
+   </div>
+   <section id="obsSide"></section>
+  </div>
+ </div>
+</dialog>
+<script src="assets/icons.js"></script><script src="catalog.js"></script><script src="coach.js"></script><script src="scene.js"></script><script src="acoustics.js"></script><script src="app.js"></script><script src="observatory.js"></script><script src="topics.js"></script><script src="cinema.js"></script><script src="syllabus.js"></script><script src="progression.js"></script>
+</body></html>

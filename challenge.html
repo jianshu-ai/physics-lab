@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>三大实验 · 物理实验室</title>
+<link rel="stylesheet" href="challenge.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="8" ry="19" transform="rotate(48 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="19" transform="rotate(-48 20 20)"/></svg>物理实验室</div>
+<nav><button data-page="pend"><i>01</i>单摆</button><button data-page="project"><i>02</i>平抛</button><button data-page="lens"><i>03</i>凸透镜</button></nav>
+<div class="tools"><button id="sound" title="开启提示音" aria-label="开启提示音"></button><button id="full" title="全屏" aria-label="全屏" data-icon="Maximize"></button><a id="free"><span data-icon="LayoutGrid"></span>回到基础</a></div>
+</div></header>
+<main class="wrap">
+
+<div class="heading"><div><div class="kicker" id="kicker"></div><h1 id="headline"></h1></div><div class="steps" id="steps"></div></div>
+<div class="bench">
+<section class="glass lab">
+<div class="visual"><canvas id="stage" width="1800" height="1050" aria-label="互动实验台"></canvas>
+<div class="hud"><span id="state"></span><div><button id="explain" data-icon="ListVideo">慢镜拆解</button><button id="aux" data-icon="Layers">辅助线</button><button id="reset" title="重置实验" aria-label="重置实验" data-icon="RotateCcw"></button></div></div>
+</div>
+<div id="timeline"><button id="play"></button><output id="elapsed"></output><input type="range" aria-label="实验进度" min="0" max="1000" value="0" id="time"><output id="total"></output><button id="slow"></button></div>
+</section>
+<section class="glass" id="study">
+<div id="studyCopy"></div>
+<div id="studyActions" aria-live="polite"></div>
+</section>
+<section class="glass controls" id="controls">
+<div class="intro"><div id="mission"></div><p id="instruction"></p></div>
+<div id="knobs"></div>
+<div id="actions"><button id="go"></button><button id="special"></button></div>
+<button id="finishLesson" hidden></button><div id="insight" aria-live="polite"><div id="sign"></div><div><strong id="msg"></strong><p id="why"></p></div></div>
+</section>
+<section id="frames" class="glass controls" hidden>
+<div class="row"><div class="kicker">关键帧拆解</div><button id="back" data-icon="X" aria-label="返回挑战"></button></div>
+<div id="chapters"></div>
+<div id="narration" aria-live="polite"></div>
+<button id="continue"></button>
+</section>
+</div>
+<button id="expand" data-icon="SlidersHorizontal">慢放、曲线与原理</button>
+<section class="glass analysis">
+<div id="data"></div>
+<div class="chart"><canvas id="plot" width="1350" height="240"></canvas></div>
+<div class="linkbox"><button id="more" data-icon="BookOpenText">拆解原理 <span data-icon="ChevronRight"></span></button><button id="next">下个实验 <span data-icon="ArrowRight"></span></button></div>
+</section>
+<section id="practice" class="glass" aria-label="分级典型题"></section>
+<section id="use" class="glass">
+<div class="useText"><div class="kicker">现实应用</div><h2 id="useTitle"></h2><p id="useIntro"></p><div class="useButtons"><button id="switchView" aria-controls="sceneMedia"></button><button id="tryUse"></button></div><p id="useResult" aria-live="polite"></p></div>
+<div id="sceneMedia"><img id="scenePhoto" alt=""><span id="aiCredit">AI 生成场景</span><canvas hidden id="useView" width="1080" height="464"></canvas></div>
+</section>
+<details id="examples"><summary>还能解决哪些问题？</summary><div id="exampleText"></div></details>
+</main>
+<dialog><div class="row"><div class="kicker">实验手记</div><button id="close" data-icon="X" aria-label="关闭"></button></div><div id="notes"></div></dialog>
+<script src="assets/icons.js"></script><script src="catalog.js"></script><script src="cases.js"></script><script src="practice.js"></script><script src="challenge.js"></script>
+</body></html>

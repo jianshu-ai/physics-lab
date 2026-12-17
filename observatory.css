@@ -1,0 +1,88 @@
+#pendDock,#worlds,#expedition,#pendDock button,#obsTools,.obsRow,.obsTop,.obsLine,.obsActions{display:flex;align-items:center;gap:10px}
+#pendDock{margin:0 0 12px;flex-wrap:wrap}
+#worlds,#expedition{gap:6px}
+#worldNote{font-size:13px;color:#55677f}
+#expedition{margin-left:auto}
+#pendDock button{color:#3c5472;border:1px solid #dce4ef;background:white;font-size:14px;font-weight:580;padding:8px 13px;gap:7px;border-radius:11px;white-space:nowrap}
+#pendDock button:hover,#worlds button[aria-pressed=true]{background:#e8f1ff;color:#2150c3;border-color:#99bfff}
+#worlds i{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 60% 22%,#ffffff99,transparent 35%),radial-gradient(ellipse at 30% 40%,#7ee5c2 0 16%,#248c92 20%,transparent 26%),radial-gradient(ellipse at 74% 68%,#31967c 0 17%,transparent 24%),#328bea;box-shadow:inset -4px -4px 5px #00133390,0 0 0 1px #23477126}
+#worlds [data-world=moon] i{background:radial-gradient(circle at 36% 65%,#8998ae 0 13%,transparent 15%),radial-gradient(circle at 68% 37%,#aab4c3 0 16%,transparent 19%),#dfe6ea}
+#worlds [data-world=mars] i{background:linear-gradient(160deg,#ffdda8,#de744a 51%,#a54022 54%,#f2804e 65%)}
+#expedition button{color:#394da4;background:#f7f9ff;border-color:#d5dff5}
+#expedition button.featured{color:white;background:linear-gradient(110deg,#263e88,#5738a6 88%);border-color:transparent}
+#expedition button.featured:hover{color:white;background:#2444b6}
+#expedition button svg{color:#6860ce}
+#expedition button.featured svg{color:#93f6f6}
+body:has(#observatory[open]){overflow:hidden}
+#observatory{--main:#61e9de;--ice:#8be8ff;--gold:#ffd492;--edge:#a1ceff2d;--ink:#ecf5ff;color:var(--ink);width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;color-scheme:dark;background:radial-gradient(ellipse at 30% 0%,#18305b88,transparent 68%),#060d19;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+.obsFrame{width:min(96%,1690px);margin:auto;padding:0 0 30px}
+.obsTop{display:grid;grid-template-columns:1fr auto 1fr;min-height:74px;position:sticky;top:0;z-index:4;background:#081427df;backdrop-filter:blur(18px);border-bottom:1px solid var(--edge);margin-bottom:clamp(14px,4vh,56px)}
+.obsTop h2{font-size:clamp(18px,1.6vw,26px);letter-spacing:.05em}
+#obsExit{justify-self:start}#obsAudio{justify-self:end}
+.obsGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28%,418px);gap:20px;align-items:start}
+#obsLeft,#obsSide{background:linear-gradient(145deg,#14253b,#0b192b);border-radius:18px;border:1px solid var(--edge);overflow:hidden;box-shadow:0 20px 80px #02061a80}
+#obsSide{padding:clamp(18px,1.6vw,27px)}
+.obsStage{position:relative;isolation:isolate;background:#030d1c}
+#obsCanvas{width:100%;height:auto;display:block}
+#obsClock,#obsState{position:absolute;top:14px;color:var(--ice);background:#000d1cb5;border-radius:10px;padding:5px 12px;border:1px solid #9ce1ff38;font-size:clamp(13px,1.15vw,19px);pointer-events:none}
+#obsState{left:14px}#obsClock{right:14px;color:var(--gold);font-weight:600}
+#observatory button{border-radius:10px;padding:9px 14px;line-height:1.35;min-height:39px;color:#deedff;background:#b5d6ff0d;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:normal;font-size:14px}
+#observatory button:hover:not(:disabled),#observatory button[aria-pressed=true]{background:#184365;color:#9bf6fc;border-color:#77e3ff88}
+#observatory button.ignite{background:linear-gradient(105deg,#64eddd,#8ad3ff);color:#032239;border-color:transparent;font-weight:680}
+#observatory button.ignite:hover:not(:disabled){color:#03162b;background:#a3ffec}
+#observatory button:disabled{opacity:.42;cursor:default}
+#obsTools{padding:16px 20px;flex-wrap:wrap;border-top:1px solid var(--edge)}
+#obsTools input{flex:1;min-width:60px}
+.obsLine{justify-content:space-between;font-size:14px;margin:14px 0 4px;gap:6px}
+.obsLine output,#obsCalc b,.obsRow strong{color:var(--main);font-size:18px}
+#observatory input[type=range]{height:24px;background:linear-gradient(to right,#55dacd var(--progress),#364a67 var(--progress)) center/100% 5px no-repeat}
+#observatory button:focus-visible,#observatory input:focus-visible,#observatory summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.obsRow,.obsActions{flex-wrap:wrap;gap:7px;margin:10px 0}
+.obsRow button,.obsActions button{flex:1}
+#observatory h3{font-size:21px;line-height:1.4;margin:5px 0 9px}
+#observatory p,#observatory small{color:#b9cde1;font-size:14px;line-height:1.7;margin:7px 0}
+#observatory .over{color:var(--main);letter-spacing:.09em;font-size:13px;font-weight:650}
+#observatory .obsTip{padding:12px 15px;color:#d9edff;background:#163651;border-radius:12px;font-size:14px;line-height:1.65;margin:14px 0}
+#observatory .obsTip:empty{display:none}
+#observatory details{margin:12px 0 2px;border-top:1px solid var(--edge);padding-top:12px;font-size:14px;color:#b8cbe0}
+#observatory summary{cursor:pointer;color:var(--ice);font-weight:550}
+#observatory .fullAction{width:100%;margin-top:10px}
+#observatory table{font-size:13px;width:100%;border-collapse:collapse}
+#observatory :is(th,td){padding:5px 3px;text-align:center;color:var(--ink);background:none;border-color:var(--edge)}
+#observatory th{color:#a5b8d6}
+#observatory input[type=number]{width:90px;min-width:0;border-radius:9px;background:#071529;border:1px solid #4b7190;padding:10px;font-size:16px;flex:1;color:white}
+#observatory .obsSub{font-size:13px;color:#99b6d6}
+#probeReport.success{background:#114240;color:#befff2}
+#probeReport.retry{background:#422f21;color:#ffdbad}
+#probeList{max-height:145px;overflow:auto}
+#observatory .obsLegend{display:flex;align-items:center;gap:7px;justify-content:space-between;width:100%;font-size:13px;color:#bed5ed;flex-wrap:wrap}
+#observatory .obsLegend b{color:var(--gold)}
+#observatory .obsLegend label{cursor:pointer}
+#observatory .obsLegend input{min-width:0;accent-color:var(--main);vertical-align:middle}
+@media(max-width:1150px){#worldNote{font-size:12px}#pendDock button{padding:7px 10px}.obsGrid{gap:12px}#obsTools{padding:12px}}
+@media(max-width:940px){.obsGrid{display:block}.obsFrame{width:min(95%,740px)}.obsTop{min-height:60px;margin-bottom:10px}#obsSide{margin-top:12px}#obsLeft{max-width:690px;margin:0 auto}}
+@media(max-width:740px){#pendDock{gap:6px;justify-content:space-between}#worldNote{flex-basis:100%;order:3}#worlds,#expedition{gap:4px}#pendDock button{padding:7px;font-size:12px;gap:4px}#expedition button svg{display:none}#worlds i{width:14px;height:14px}#observatory button{font-size:13px;padding:8px 10px}#obsTools{padding:10px;gap:7px}#obsState,#obsClock{top:5px;padding:2px 7px;font-size:11px;border-radius:6px}#obsState{left:6px}#obsClock{right:6px}#obsSide{padding:15px}#observatory h3{font-size:18px}#observatory .obsLegend{font-size:12px}.obsTop{gap:4px}.obsTop h2{font-size:16px;letter-spacing:0}.obsTop svg{display:none}}
+@media(max-width:390px){#pendDock button{padding:7px 5px}#worlds i{display:none}#observatory .obsTop button{padding:5px 7px}.obsTop h2{font-size:14px}#observatory button{padding:8px}}
+#probeCycles{padding:6px 10px;background:#122b4a;color:#eff7ff;font:inherit;border:1px solid var(--edge);border-radius:8px}
+#obsSide{scroll-margin-top:72px}
+@media(min-width:945px) and (max-height:870px){
+ #workspace:has(#pendDock:not([hidden])) .eyebrow{display:none}
+ #workspace:has(#pendDock:not([hidden])) .heading{margin-bottom:7px}
+ #workspace:has(#pendDock:not([hidden])) #pathBar{padding:4px;margin-bottom:8px}
+ #workspace:has(#pendDock:not([hidden])) #basicGuide{padding:9px 15px;margin-bottom:8px}
+ #workspace:has(#pendDock:not([hidden])) #pendDock{margin-bottom:8px}
+ .obsTop{min-height:56px;margin-bottom:13px}
+}
+#pendEnergy{font-size:13px;border-top:1px solid var(--hair);color:#445879;line-height:1.7;padding:0 16px}
+#pendEnergy summary{cursor:pointer;padding:8px 0;color:#2753b6}
+#pendEnergy p{margin-bottom:9px}
+.waveCross{width:100%;display:flex;align-items:center;gap:18px;background:#081627;border-radius:11px;padding:5px 12px;min-width:0}
+.waveCross canvas{flex:none;width:120px;height:auto;display:block}
+.waveCross>div{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;font-size:13px;color:#d0e8ff}
+.waveCross b{color:#81eddb}.waveCross label{cursor:pointer;white-space:nowrap}
+#obsTools .waveCross input{min-width:0;accent-color:#5eeddc;vertical-align:middle}
+@media(max-width:650px){.waveCross canvas{width:92px}.waveCross{gap:8px;padding:6px}.waveCross>div{gap:3px;font-size:12px}.waveCross>div span{width:100%}#worldNote{width:100%}#workspace:has(#pendDock:not([hidden])) #hint{display:none}}
+#pendEnergy{background:#f7faff}#pendEnergy summary:hover{color:#1e40aa}
+#fieldDock{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(110deg,#071837,#1e496e);color:#def4ff;border-radius:13px;padding:8px 15px;margin:10px 0;font-size:13px}
+#fieldDock button{flex-shrink:0;color:#123c64;background:#a6f8e4}
+@media(max-width:600px){#fieldDock{font-size:12px;padding:9px 10px}}

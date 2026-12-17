@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+*.zip
+*.log
+.env
+.env.*
+/tests/*.jpg
+/tests/*.png
+/tests/review/*
+!/tests/review/.gitkeep
+/tests/full-review/*
+!/tests/full-review/.gitkeep
